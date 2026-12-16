@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#d80d12" />
+    <meta name="description" content="Official OmniActivator documentation — supported Apple device activation workflows, compatibility, setup guides, and project information." />
+    <title>OmniActivator — Documentation</title>
+    <link rel="icon" type="image/webp" href="./assets/omni-logo.webp" />
+    <link rel="preconnect" href="https://api.github.com" />
+    <script>
+      // Apply the saved or browser language before first paint to avoid layout flashes.
+      (function () {
+        try {
+          var saved = localStorage.getItem('omni-lang');
+          var lang = saved === 'ar' || saved === 'zh' || saved === 'en' ? saved : null;
+          if (!lang) {
+            var browser = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+            browser = browser.toLowerCase();
+            lang = browser.indexOf('ar') === 0 ? 'ar' : browser.indexOf('zh') === 0 ? 'zh' : 'en';
+          }
+          document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+          document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="./assets/index-BHKpXWEu.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C5fRx0gs.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
