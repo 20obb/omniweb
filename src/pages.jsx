@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { FAQ_CATEGORIES, interpolate } from './i18n/index.js'
 import { Icon } from './icons.jsx'
 
@@ -10,10 +10,22 @@ function PageIntro({ index, kicker, title, accent, description }) {
   </div>
 }
 
-export function Docs({ navigate, t }) {
+export function Docs({ navigate, t, focusFaq }) {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState('all')
   const [openFaq, setOpenFaq] = useState(0)
+
+  useEffect(() => {
+    if (!focusFaq) return
+    setCategory('all')
+    setQuery('')
+    setOpenFaq(focusFaq.index)
+    const frame = requestAnimationFrame(() => {
+      document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [focusFaq])
+
   const docs = t.docs
   const categories = ['all', ...FAQ_CATEGORIES.filter(id => docs.faq.items.some(item => item.category === id))]
   const filteredFaqs = useMemo(() => {

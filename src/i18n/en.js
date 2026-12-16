@@ -65,9 +65,9 @@ const en = {
     title: 'Answers, not guesswork.',
     link: 'Open full guide',
     items: [
-      { title: 'Passcode & Face ID', body: 'What to do after the bypass is complete.' },
-      { title: 'Jailbreak requirements', body: 'How the checkm8 / SSH path is prepared.' },
-      { title: 'Device not detected', body: 'USB, Apple Devices, and trust-pairing checks.' },
+      { faq: 1, title: 'Passcode & Face ID', body: 'What to do after the bypass is complete.' },
+      { faq: 2, title: 'Jailbreak requirements', body: 'How the checkm8 / SSH path is prepared.' },
+      { faq: 9, title: 'Device not detected', body: 'USB, Apple Devices, and trust-pairing checks.' },
     ],
   },
   docs: {

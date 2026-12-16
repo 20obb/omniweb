@@ -65,9 +65,9 @@ const zh = {
     title: '答案，而非猜测。',
     link: '打开完整指南',
     items: [
-      { title: '密码与 Face ID', body: '越狱绕过完成后该做什么。' },
-      { title: '越狱要求', body: '如何准备 checkm8 / SSH 路径。' },
-      { title: '未检测到设备', body: 'USB、Apple Devices 和信任配对检查。' },
+      { faq: 1, title: '密码与 Face ID', body: '越狱绕过完成后该做什么。' },
+      { faq: 2, title: '越狱要求', body: '如何准备 checkm8 / SSH 路径。' },
+      { faq: 9, title: '未检测到设备', body: 'USB、Apple Devices 和信任配对检查。' },
     ],
   },
   docs: {

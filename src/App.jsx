@@ -157,7 +157,7 @@ function Home({ navigate, t, locale }) {
         <button className="text-link" onClick={() => navigate('docs')}>{t.preview.link} <Icon name="arrow" size={16}/></button>
       </div>
       <div className="preview-grid">
-        {t.preview.items.map((item, index) => <div className="preview-item" key={item.title}><span>{String(index + 1).padStart(2, '0')}</span><div><h3>{item.title}</h3><p>{item.body}</p></div><Icon name="arrow" size={18}/></div>)}
+        {t.preview.items.map((item, index) => <button type="button" className="preview-item" key={item.title} onClick={() => navigate('docs', { faq: item.faq })}><span>{String(index + 1).padStart(2, '0')}</span><div><h3>{item.title}</h3><p>{item.body}</p></div><Icon name="arrow" size={18}/></button>)}
       </div>
     </section>
   </main>
@@ -177,6 +177,7 @@ function Footer({ navigate, t }) {
 export default function App() {
   const [lang, setLang] = useState(() => detectLanguage())
   const [page, setPage] = useState(() => window.location.hash.replace('#', '') || 'home')
+  const [faqFocus, setFaqFocus] = useState(null)
   const t = translations[lang]
 
   useEffect(() => {
@@ -199,17 +200,19 @@ export default function App() {
     try { window.localStorage.setItem('omni-lang', next) } catch { /* Storage may be blocked; the choice still applies for this visit. */ }
   }
 
-  const navigate = (next) => {
+  const navigate = (next, options = {}) => {
     if (window.location.hash !== `#${next}`) window.location.hash = next
+    if (options.faq !== undefined) setFaqFocus(previous => ({ index: options.faq, nonce: (previous?.nonce || 0) + 1 }))
+    else setFaqFocus(null)
     setPage(next)
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    if (options.faq === undefined) window.scrollTo({ top: 0, behavior: 'smooth' })
   }
   const safePage = ['home', 'docs', 'compatibility', 'about'].includes(page) ? page : 'home'
 
   return <div className="app-shell">
     <Header page={safePage} navigate={navigate} t={t} lang={lang} onLanguageChange={changeLanguage}/>
     {safePage === 'home' && <Home navigate={navigate} t={t} locale={t.locale}/>}
-    {safePage === 'docs' && <Docs navigate={navigate} t={t}/>}
+    {safePage === 'docs' && <Docs navigate={navigate} t={t} focusFaq={faqFocus}/>}
     {safePage === 'compatibility' && <Compatibility t={t}/>}
     {safePage === 'about' && <About t={t}/>}
     <Footer navigate={navigate} t={t}/>
