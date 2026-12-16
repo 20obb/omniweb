@@ -8,6 +8,22 @@
     <title>OmniActivator — Documentation</title>
     <link rel="icon" type="image/webp" href="./assets/omni-logo.webp" />
     <link rel="preconnect" href="https://api.github.com" />
+    <script>
+      // Apply the saved or browser language before first paint to avoid layout flashes.
+      (function () {
+        try {
+          var saved = localStorage.getItem('omni-lang');
+          var lang = saved === 'ar' || saved === 'zh' || saved === 'en' ? saved : null;
+          if (!lang) {
+            var browser = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+            browser = browser.toLowerCase();
+            lang = browser.indexOf('ar') === 0 ? 'ar' : browser.indexOf('zh') === 0 ? 'zh' : 'en';
+          }
+          document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+          document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

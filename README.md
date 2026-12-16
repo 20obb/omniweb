@@ -11,7 +11,8 @@ A React + Vite documentation website for OmniActivator. It is a static frontend 
 - Separate checkm8 / SSH and A5/A6 Wi-Fi guides.
 - Device compatibility tables, project information, and local-network / privacy notes.
 - Responsive navigation and layouts for desktop, tablet, and mobile.
-- GitHub Actions workflow for automatic GitHub Pages deployment.
+- English, Arabic (right-to-left), and Simplified Chinese languages with an in-header language switcher that remembers your choice.
+- Classic `gh-pages` branch deployment (no GitHub Actions required).
 
 ## Run locally
 
@@ -33,13 +34,28 @@ npm run preview
 
 The static website is generated in `dist/`.
 
-## Publish on GitHub Pages
+## Publish on GitHub Pages (classic branch deployment)
 
-1. Add the contents of this project to the repository where the website should live.
-2. Make sure the default branch is `main`, or update `.github/workflows/deploy.yml` to match the branch you use.
-3. Push the files to GitHub.
-4. Open **Settings → Pages** in the repository and choose **GitHub Actions** as the build and deployment source.
-5. The workflow deploys the `dist/` folder after each push to `main`. You can also run it manually from the Actions tab.
+No GitHub Actions billing is required; the built `dist/` folder is pushed to a dedicated `gh-pages` branch.
+
+1. Make sure Node.js 20 or later is installed, then from the project folder run:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\deploy-gh-pages.ps1
+   ```
+
+   This installs dependencies, builds the site, and force-pushes the contents of `dist/` (including `.nojekyll`) to the `gh-pages` branch.
+
+2. On GitHub open **Settings → Pages → Build and deployment**:
+   - **Source:** `Deploy from a branch`
+   - **Branch:** `gh-pages` / `/ (root)`
+   - Click **Save**.
+3. Wait for the "pages build and deployment" run to finish, then open the site URL.
+4. If a `.github/workflows/deploy.yml` file exists on `main`, delete it: it is not used by this method and only fails when the account has a billing lock.
+
+You can also upload the contents of `dist/` manually instead of using git: open the `gh-pages` branch on GitHub → **Add file → Upload files**, drag `index.html`, the `assets` folder, and `.nojekyll`, then commit.
+
+The source branch `main` keeps only the React/Vite source; `gh-pages` keeps only the built static files. Re-run the script after every change to update the deployed site.
 
 Vite is configured with `base: './'`, so the built assets work on a project site URL as well as a root/custom-domain URL. The website uses hash-based navigation, so direct links to its internal sections do not require server-side rewrite rules.
 
@@ -62,6 +78,12 @@ The original uploaded assets are preserved in `public/assets/`:
 - `omni-banner.webp` — wide banner used in the home hero.
 
 Replace these files only with updated official brand exports, keeping the same filenames to avoid changing the components.
+
+## Languages
+
+The interface and documentation are available in English (`en`), Arabic (`ar`, right-to-left), and Simplified Chinese (`zh`). On first visit the site follows the browser language; after that the selected language is remembered in `localStorage` (`omni-lang`). The active language sets `<html lang>` and `dir`, and loads script-appropriate fonts (Cairo for Arabic, Noto Sans SC for Chinese).
+
+Translation strings live in `src/i18n/en.js`, `src/i18n/ar.js`, and `src/i18n/zh.js`. Shared helpers are in `src/i18n/index.js`.
 
 ## Content notes
 
